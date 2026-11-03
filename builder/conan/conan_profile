@@ -17,6 +17,7 @@ include(./base_conan_profile)
 {% set libcxx = detect_api.detect_libcxx(compiler, version, compiler_exe) %}
 
 {# Minimum supported macOS version (deployment target) of everything we build #}
+{# Note: >= 15 requires Qt >= 6.12 (see conanfile.py) #}
 {% set macos_version = '15.0' %}
 
 [settings]
