@@ -17,7 +17,7 @@ include(./base_conan_profile)
 {% set libcxx = detect_api.detect_libcxx(compiler, version, compiler_exe) %}
 
 {# Minimum supported macOS version (deployment target) of everything we build #}
-{% set macos_version = '13.3' %}
+{% set macos_version = '15.0' %}
 
 [settings]
 build_type=Release
