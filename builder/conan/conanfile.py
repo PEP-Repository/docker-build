@@ -160,7 +160,8 @@ class PepRecipe(ConanFile):
         }))
 
         if self.options.with_benchmark:
-            self.requires('benchmark/[~1 >=1.9.5]')
+            # 1.10.0 split benchmark.h into separate headers, core's benchmark.cpp includes these now
+            self.requires('benchmark/[~1 >=1.10.0]')
 
         # See /cpp/pep/oauth-client/CMakeLists.txt
         with_boost_process = with_oauth_clientlib and self.settings.os in ['Linux', 'Macos']
@@ -252,7 +253,7 @@ class PepRecipe(ConanFile):
                 'with_pull': False,
             }))
 
-        self.requires('protobuf/[>=3.21 <7]')
+        self.requires('protobuf/[>=3.21 <8]')
 
         if self.options.get_safe('with_assessor', False) and not self.options.get_safe('use_system_qt', False):
             if self.settings.os == 'Macos':
