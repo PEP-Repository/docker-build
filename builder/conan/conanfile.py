@@ -259,9 +259,6 @@ class PepRecipe(ConanFile):
             if self.settings.os == 'Macos':
                 # Qt < 6.12 doesn't build with a macOS deployment target >= 15,
                 #  see https://qt-project.atlassian.net/browse/QTBUG-128900
-                # Note: this drops the x86 workaround of using Qt < 6.8 for
-                #  https://github.com/conan-io/conan-center-index/issues/28389
-                #  (see https://gitlab.pep.cs.ru.nl/pep/core/-/work_items/2860)
                 qt_version = '[^6.12]'
             else:
                 qt_version = '[^6.6]'
