@@ -160,7 +160,8 @@ class PepRecipe(ConanFile):
         }))
 
         if self.options.with_benchmark:
-            self.requires('benchmark/[~1 >=1.9.5]')
+            # 1.10.0 split benchmark.h into separate headers, core's benchmark.cpp includes these now
+            self.requires('benchmark/[~1 >=1.10.0]')
 
         # See /cpp/pep/oauth-client/CMakeLists.txt
         with_boost_process = with_oauth_clientlib and self.settings.os in ['Linux', 'Macos']
@@ -252,13 +253,13 @@ class PepRecipe(ConanFile):
                 'with_pull': False,
             }))
 
-        self.requires('protobuf/[>=3.21 <7]')
+        self.requires('protobuf/[>=3.21 <8]')
 
         if self.options.get_safe('with_assessor', False) and not self.options.get_safe('use_system_qt', False):
-            # See https://gitlab.pep.cs.ru.nl/pep/core/-/work_items/2860
-            # Workaround for https://github.com/conan-io/conan-center-index/issues/28389
-            if self.settings.os == 'Macos' and 'x86' in self.settings.arch:
-                qt_version = '[^6.6 <6.8]'
+            if self.settings.os == 'Macos':
+                # Qt < 6.12 doesn't build with a macOS deployment target >= 15,
+                #  see https://qt-project.atlassian.net/browse/QTBUG-128900
+                qt_version = '[^6.12]'
             else:
                 qt_version = '[^6.6]'
             self.requires(f'qt/{qt_version}', options={
